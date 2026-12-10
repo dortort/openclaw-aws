@@ -6,7 +6,7 @@ ARG OPENCLAW_VERSION=""
 LABEL org.opencontainers.image.source="https://github.com/dortort/openclaw-aws"
 LABEL org.opencontainers.image.version="${OPENCLAW_VERSION}"
 
-USER root
+USER 0
 
 RUN install -d -o node -g node /state
 
@@ -15,7 +15,7 @@ COPY --chmod=0755 entrypoint.sh /app/entrypoint.sh
 
 ENV HOME=/state
 
-USER node
+USER 1000:1000
 
 EXPOSE 18789
 ENTRYPOINT ["tini", "-s", "--", "/app/entrypoint.sh"]
